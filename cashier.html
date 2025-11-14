@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Cashier Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="text-center">Cashier Panel</h1>
+        <ul class="nav nav-tabs" id="cashierTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">Home / Inventory</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="cart-tab" data-bs-toggle="tab" data-bs-target="#cart" type="button" role="tab" aria-controls="cart" aria-selected="false">Cart</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sales-history-tab" data-bs-toggle="tab" data-bs-target="#sales-history" type="button" role="tab" aria-controls="sales-history" aria-selected="false">Sales History</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="add-expense-tab" data-bs-toggle="tab" data-bs-target="#add-expense" type="button" role="tab" aria-controls="add-expense" aria-selected="false">Add Expense</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="logout-tab" onclick="logout()" type="button">Logout</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="cashierTabContent">
+            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                <h3>Home / Inventory</h3>
+                <table class="table" id="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Category</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="tab-pane fade" id="cart" role="tabpanel" aria-labelledby="cart-tab">
+                <h3>Cart</h3>
+                <table class="table" id="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Category</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p>Total: <span id="cart-total">0</span></p>
+                <button class="btn btn-success me-2" id="checkout-btn">Checkout</button>
+                <button class="btn btn-warning" id="void-btn">Void Selected</button>
+            </div>
+            <div class="tab-pane fade" id="sales-history" role="tabpanel" aria-labelledby="sales-history-tab">
+                <h3>Sales History</h3>
+                <table class="table" id="sales-history-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="tab-pane fade" id="add-expense" role="tabpanel" aria-labelledby="add-expense-tab">
+                <h3>Add Expense</h3>
+                <form id="expense-form">
+                    <div class="mb-3">
+                        <label for="expense-description" class="form-label">Description</label>
+                        <input type="text" class="form-control" id="expense-description" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="expense-cash" class="form-label">Cash</label>
+                        <input type="number" class="form-control" id="expense-cash" step="0.01">
+                    </div>
+                    <div class="mb-3">
+                        <label for="expense-gcash" class="form-label">GCash</label>
+                        <input type="number" class="form-control" id="expense-gcash" step="0.01">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="db.js"></script>
+    <script src="cashier.js"></script>
+</body>
+</html>
